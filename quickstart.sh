@@ -709,10 +709,18 @@ else
     echo -e "${YELLOW}--${NC}"
 fi
 
-echo -n "  ⬡ skills... "
+echo -n "  ⬡ Claude skills... "
 if [ -d "$SCRIPT_DIR/.claude/skills" ]; then
     SKILL_COUNT=$(ls -1d "$SCRIPT_DIR/.claude/skills"/*/ 2>/dev/null | wc -l)
     echo -e "${GREEN}${SKILL_COUNT} found${NC}"
+else
+    echo -e "${YELLOW}--${NC}"
+fi
+
+echo -n "  ⬡ Antigravity workflows... "
+if [ -d "$SCRIPT_DIR/.agent/workflows" ]; then
+    WORKFLOW_COUNT=$(ls -1 "$SCRIPT_DIR/.agent/workflows"/*.md 2>/dev/null | wc -l)
+    echo -e "${GREEN}${WORKFLOW_COUNT} found${NC}"
 else
     echo -e "${YELLOW}--${NC}"
 fi

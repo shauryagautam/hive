@@ -300,7 +300,7 @@ subgraph Expansion
         j1["Claude Code"]
         j2["Cursor"]
         j3["Opencode"]
-        j4["Antigravity"]
+        j4["Antigravity"]:::done
     end
     subgraph plat["Platform"]
         k1["JavaScript/TypeScript SDK"]

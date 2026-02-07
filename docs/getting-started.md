@@ -8,6 +8,7 @@ This guide will help you set up the Aden Agent Framework and build your first ag
 - **pip** - Package installer for Python (comes with Python)
 - **git** - Version control
 - **Claude Code** ([Install](https://docs.anthropic.com/claude/docs/claude-code)) - Optional, for using building skills
+- **Antigravity** - Optional, for using building workflows
 
 ## Quick Start
 
@@ -27,13 +28,16 @@ uv run python -c "import framework; import aden_tools; print('✓ Setup complete
 
 ## Building Your First Agent
 
-### Option 1: Using Claude Code Skills (Recommended)
+### Option 1: Using Claude Code Skills or Antigravity Workflows (Recommended)
 
 ```bash
 # Setup already done via quickstart.sh above
 
 # Start Claude Code and build an agent
 claude> /hive
+
+# OR use Antigravity
+antigravity> /hive
 ```
 
 Follow the interactive prompts to:
@@ -114,6 +118,12 @@ hive/
 │       ├── hive-patterns/
 │       └── hive-test/
 │
+├── .agent/                 # Antigravity Workflows
+│   └── workflows/
+│       ├── hive.md
+│       ├── hive-create.md
+│       └── ...
+│
 └── docs/                   # Documentation
 ```
 
@@ -154,6 +164,9 @@ Get your API keys:
 # Using Claude Code
 claude> /hive-test
 
+# Using Antigravity
+antigravity> /hive-test
+
 # Or manually
 PYTHONPATH=exports uv run python -m my_agent test
 
@@ -167,7 +180,7 @@ PYTHONPATH=exports uv run python -m my_agent test --type success
 1. **TUI Dashboard**: Run `hive tui` to explore agents interactively
 2. **Detailed Setup**: See [environment-setup.md](./environment-setup.md)
 3. **Developer Guide**: See [developer-guide.md](./developer-guide.md)
-4. **Build Agents**: Use `/hive` skill in Claude Code
+4. **Build Agents**: Use `/hive` skill in Claude Code or Antigravity
 5. **Custom Tools**: Learn to integrate MCP servers
 6. **Join Community**: [Discord](https://discord.com/invite/MXE49hrKDk)
 

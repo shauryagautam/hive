@@ -26,6 +26,7 @@ Aden Agent Framework is a Python-based system for building goal-driven, self-imp
 | **tools**     | `/tools`   | MCP tools for agent capabilities          | Python 3.11+ |
 | **exports**   | `/exports` | Agent packages (user-created, gitignored) | Python 3.11+ |
 | **skills**    | `.claude`  | Claude Code skills for building/testing   | Markdown     |
+| **workflows** | `.agent`   | Antigravity workflows for building/testing | Markdown     |
 
 ### Key Principles
 
@@ -46,7 +47,8 @@ Ensure you have installed:
 - **Python 3.11+** - [Download](https://www.python.org/downloads/) (3.12 or 3.13 recommended)
 - **uv** - Python package manager ([Install](https://docs.astral.sh/uv/getting-started/installation/))
 - **git** - Version control
-- **Claude Code** - [Install](https://docs.anthropic.com/claude/docs/claude-code) (optional, for using building skills)
+- **Claude Code** - [Install](https://docs.anthropic.com/claude/docs/claude-code) (optional)
+- **Antigravity** (optional, for using building workflows)
 
 Verify installation:
 
@@ -92,10 +94,10 @@ Get API keys:
 - **OpenAI**: [platform.openai.com](https://platform.openai.com/)
 - **Brave Search**: [brave.com/search/api](https://brave.com/search/api/)
 
-### Install Claude Code Skills
+### Install Building Skills & Workflows
 
 ```bash
-# Install building-agents and testing-agent skills
+# Install Claude Code skills and Antigravity workflows
 ./quickstart.sh
 ```
 
@@ -114,7 +116,8 @@ Skills are also available in Cursor. To enable:
 1. Open Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`)
 2. Run `MCP: Enable` to enable MCP servers
 3. Restart Cursor to load the MCP servers from `.cursor/mcp.json`
-4. Type `/` in Agent chat and search for skills (e.g., `/hive-create`)
+4. Type `/` in Agent chat and search for skills or workflows (e.g., `/hive-create`)
+5. If using Antigravity, slash commands are available via the `.agent/workflows` directory.
 
 ### Verify Setup
 
@@ -154,6 +157,12 @@ hive/                                    # Repository root
 │       ├── hive-concepts/               # Fundamental concepts
 │       ├── hive-patterns/               # Best practices
 │       └── hive-test/                   # Test and validate agents
+│
+├── .agent/                              # Antigravity Workflows
+│   └── workflows/                       # Workflows for building
+│       ├── hive.md
+│       ├── hive-create.md
+│       └── ...
 │
 ├── core/                                # CORE FRAMEWORK PACKAGE
 │   ├── framework/                       # Main package code
@@ -219,7 +228,7 @@ hive/                                    # Repository root
 
 ### Using Claude Code Skills
 
-The fastest way to build agents is using the Claude Code skills:
+The fastest way to build agents is using the Claude Code skills or Antigravity workflows:
 
 ```bash
 # Install skills (one-time)
@@ -227,9 +236,13 @@ The fastest way to build agents is using the Claude Code skills:
 
 # Build a new agent
 claude> /hive
+# OR
+antigravity> /hive
 
 # Test the agent
 claude> /hive-test
+# OR
+antigravity> /hive-test
 ```
 
 ### Agent Development Workflow
