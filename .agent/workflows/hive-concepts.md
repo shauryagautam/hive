@@ -44,7 +44,9 @@ Every `event_loop` node has a judge that decides when the loop is finished.
 - **SchemaJudge**: Finishes only when output matches a specific Pydantic schema.
 
 ### Tool Discovery
-Before building a node, you must discover available tools using `list_mcp_tools()`. An agent is only as capable as the tools it can access.
+Before building a node, you must discover available tools using `list_mcp_tools()`. MCP (Model Context Protocol) is a standardized protocol for exposing tools and resources to AI agents. An agent is only as capable as the tools it can access.
+
+> For more details on MCP, see the [Model Context Protocol specification](https://spec.modelcontextprotocol.io/).
 
 ## Interaction Pattern: Client Facing
 Nodes marked as `client_facing=True` will pause execution to wait for user input. This is ideal for intake forms, approval checkpoints, or collaborative research.

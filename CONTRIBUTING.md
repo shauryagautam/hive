@@ -63,7 +63,7 @@ You may submit PRs without prior assignment for:
 > If you are on native Windows, it is recommended to use **WSL (Windows Subsystem for Linux)**.  
 > Alternatively, make sure to run PowerShell or Git Bash with Python 3.11+ installed, and disable "App Execution Aliases" in Windows settings.
 
-> **Tip:** Installing Claude Code skills or Antigravity workflows is optional for running existing agents, but required if you plan to **build new agents**.
+> **Tip:** Installing [Claude Code skills](https://docs.anthropic.com/claude/docs/claude-code) or [Antigravity workflows](https://docs.google.com/document/d/1CKBpbFqKPRqJqYQqQqQqQqQqQqQqQqQqQqQqQqQqQqQ) is optional for running existing agents, but **at least one** is required if you plan to build new agents. Both provide workflow automation for agent development—choose the tool that fits your development environment.
 
 ## Commit Convention
 

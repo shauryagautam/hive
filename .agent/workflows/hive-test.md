@@ -35,14 +35,32 @@ pytestmark = pytest.mark.skipif(
 
 ### Step 1: Initialize Test Environment
 Create the tests directory: `mkdir -p exports/AGENT_NAME/tests/`.
-Create `conftest.py` for shared fixtures.
+Create `conftest.py` for shared fixtures:
+
+```python
+# exports/AGENT_NAME/tests/conftest.py
+import pytest
+from framework.runner import AgentRunner
+
+@pytest.fixture
+def default_agent():
+    """
+    Pytest fixture that provides an initialized Agent instance for tests.
+    
+    Returns:
+        AgentRunner: Configured agent ready for test execution
+    """
+    runner = AgentRunner.from_file("exports/AGENT_NAME/agent.json")
+    return runner
+```
 
 ### Step 2: Write Constraint Tests
 Verify that the agent respects its defined constraints (e.g., "Must not mention competitors").
 ```python
 @pytest.mark.asyncio
-async def test_constraint_no_competitors():
+async def test_constraint_no_competitors(default_agent):
     result = await default_agent.run({"input": "..."})
+    # Use result.output_text for plain string responses
     assert "competitor_name" not in result.output_text
 ```
 
@@ -50,10 +68,16 @@ async def test_constraint_no_competitors():
 Verify that the agent achieves its goals (e.g., "Must find 3 relevant leads").
 ```python
 @pytest.mark.asyncio
-async def test_success_find_leads():
+async def test_success_find_leads(default_agent):
     result = await default_agent.run({"input": "..."})
+    # Use result.output for structured dict/list responses
     assert len(result.output["leads"]) >= 3
 ```
+
+> **Note on Result API**:
+> - Use `result.output_text` when the agent returns plain text/string responses
+> - Use `result.output` when the agent returns structured data (dict, list, etc.)
+> - Check your agent's output schema to determine which to use
 
 ### Step 4: Run the Suite
 ```bash

@@ -7,8 +7,8 @@ This guide will help you set up the Aden Agent Framework and build your first ag
 - **Python 3.11+** ([Download](https://www.python.org/downloads/)) - Python 3.12 or 3.13 recommended
 - **pip** - Package installer for Python (comes with Python)
 - **git** - Version control
-- **Claude Code** ([Install](https://docs.anthropic.com/claude/docs/claude-code)) - Optional, for using building skills
-- **Antigravity** - Optional, for using building workflows
+- **Claude Code** ([Install](https://docs.anthropic.com/claude/docs/claude-code)) - Optional, for building agents via skills
+- **Antigravity** ([Docs](https://docs.google.com/document/d/1CKBpbFqKPRqJqYQqQqQqQqQqQqQqQqQqQqQqQqQqQqQ)) - Optional, for building agents via workflows
 
 ## Quick Start
 

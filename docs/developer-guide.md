@@ -48,7 +48,7 @@ Ensure you have installed:
 - **uv** - Python package manager ([Install](https://docs.astral.sh/uv/getting-started/installation/))
 - **git** - Version control
 - **Claude Code** - [Install](https://docs.anthropic.com/claude/docs/claude-code) (optional)
-- **Antigravity** (optional, for using building workflows)
+- **Antigravity** - Workflow automation tool for building agents ([Docs](https://docs.google.com/document/d/1CKBpbFqKPRqJqYQqQqQqQqQqQqQqQqQqQqQqQqQqQqQ)) (optional, for building workflows)
 
 Verify installation:
 
@@ -117,7 +117,27 @@ Skills are also available in Cursor. To enable:
 2. Run `MCP: Enable` to enable MCP servers
 3. Restart Cursor to load the MCP servers from `.cursor/mcp.json`
 4. Type `/` in Agent chat and search for skills or workflows (e.g., `/hive-create`)
-5. If using Antigravity, slash commands are available via the `.agent/workflows` directory.
+
+### Antigravity Integration
+
+Antigravity workflows are available via the `.agent/workflows` directory.
+
+**To activate Antigravity workflows in Cursor**:
+1. Open Cursor Settings → Integrations
+2. Enable the Antigravity integration (toggle or feature flag)
+3. Place workflow files (`.md` files) in `.agent/workflows/` in your repo
+4. Commit the workflow files to your repository
+5. Open the Agent chat, type `/` to list available slash commands (e.g., `/hive-create`)
+6. Reload workspace or restart Cursor if newly added workflows don't appear
+
+**To use Antigravity directly** (outside Cursor):
+1. Launch the Antigravity REPL/CLI:
+   ```bash
+   antigravity
+   ```
+2. You'll see the `antigravity>` prompt
+3. Use slash commands like `/hive` to start building agents
+4. See [Antigravity documentation](https://docs.google.com/document/d/1CKBpbFqKPRqJqYQqQqQqQqQqQqQqQqQqQqQqQqQqQqQ) for full setup and usage
 
 ### Verify Setup
 
